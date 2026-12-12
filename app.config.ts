@@ -14,6 +14,10 @@ const ALWAYS_BLOCKED = [
   // share sheet / document picker; legacy shared-storage access is never needed.
   'android.permission.READ_EXTERNAL_STORAGE',
   'android.permission.WRITE_EXTERNAL_STORAGE',
+  // Added by expo-screen-capture for its screenshot *listener*, which we don't
+  // use (we block capture instead). The module only checks this permission,
+  // so removing it is safe — and a 2FA vault has no business reading photos.
+  'android.permission.READ_MEDIA_IMAGES',
 ];
 
 const RELEASE_BLOCKED = ['android.permission.INTERNET', 'android.permission.SYSTEM_ALERT_WINDOW'];

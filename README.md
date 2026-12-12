@@ -29,6 +29,18 @@ Screenshots and screen recording are blocked app-wide. To record a demo **in a d
 
 Release builds (`eas build --profile production`) set `SENTINEL_RELEASE=1`, which removes the Android `INTERNET` permission entirely.
 
+### Building a release APK locally
+
+Requires JDK 17, the Android SDK (platform `android-37.0`, build-tools 37.0.0, NDK 27.1.12297006, CMake 3.22.1) and access to Maven Central / `repo.reactnative.dev`.
+
+```bash
+SENTINEL_RELEASE=1 npx expo prebuild --platform android --clean
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+# → android/app/build/outputs/apk/release/app-release.apk
+```
+
+The template signs release builds with the debug keystore: fine for sideloading and testing, not for store distribution (use `eas build --profile production` or your own keystore for that).
+
 ## License
 
 [MIT](./LICENSE) © 2026 thienlao1337
