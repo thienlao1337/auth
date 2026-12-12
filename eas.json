@@ -1,0 +1,16 @@
+{
+  "cli": { "appVersionSource": "remote" },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": { "SENTINEL_RELEASE": "1" }
+    },
+    "production": {
+      "env": { "SENTINEL_RELEASE": "1" }
+    }
+  }
+}
