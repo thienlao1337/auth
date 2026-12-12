@@ -1,5 +1,7 @@
 # SentinelOTP
 
+[![CI](https://github.com/thienlao1337/auth/actions/workflows/ci.yml/badge.svg)](https://github.com/thienlao1337/auth/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 An offline-first, hardware-encrypted 2FA authenticator for iOS and Android, built with Expo. It's a portfolio project focused on mobile security engineering.
 
 - **From-scratch RFC 4648 / 4226 / 6238 engine.** Base32, HOTP, TOTP and a strict `otpauth://` parser in pure TypeScript, verified against the official test vectors.
@@ -26,3 +28,7 @@ To try it without real accounts: unlock, then tap **Try with sample accounts** o
 Screenshots and screen recording are blocked app-wide. To record a demo **in a development build only**, start Metro with `EXPO_PUBLIC_ALLOW_SCREENSHOTS=1 npx expo start`. Release builds ignore this flag.
 
 Release builds (`eas build --profile production`) set `SENTINEL_RELEASE=1`, which removes the Android `INTERNET` permission entirely.
+
+## License
+
+[MIT](./LICENSE) © 2026 thienlao1337
